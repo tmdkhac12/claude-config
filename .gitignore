@@ -1,0 +1,24 @@
+# Chặn tất cả, chỉ mở đúng phần cấu hình. Thư mục này còn chứa thông tin đăng nhập và lịch sử chat.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/CLAUDE.md
+!/settings.json
+!/agents/
+!/hooks/
+!/rules/
+!/skills/
+
+# Skill do claude.ai tự đồng bộ theo tài khoản, và thùng rác
+/skills/synced/
+/skills/.trash/
+/skills/.tmp-*
+
+# Không bao giờ đưa lên
+.env
+.env.*
+.credentials.json
+*.pem
+*.key
+node_modules/
