@@ -26,6 +26,7 @@
 - **Shell của user là Git Bash** (trên Windows): mọi lệnh in ra cho user tự chạy đều phải viết theo cú pháp Git Bash/POSIX (`cp`, `export`, `$VAR`, `[ -e file ]`, đường dẫn `/c/Users/...`), không dùng cú pháp PowerShell hay cmd. Ưu tiên công cụ có sẵn trong Git Bash (`sed`, `grep`, `head`, `od`...) và tránh phụ thuộc vào `openssl`, vì `openssl` trong Git Bash trên máy này có lúc bị chặn (Permission denied).
 
 - **Git commit**: Chỉ tạo commit khi user yêu cầu rõ ràng, ở bất kỳ dự án nào — sửa/thêm code xong không tự ý commit ngay cả khi đã test sạch (typecheck/lint/test pass). User có thể muốn xem lại diff, gộp chung với việc khác, hoặc chưa muốn chốt lại lịch sử ngay lúc đó. Ngoại lệ duy nhất là commit trên branch worktree trong mục **Làm việc bằng worktree**.
+  - **Mọi commit message đều viết bằng tiếng Anh**, cả tiêu đề lẫn phần thân, ở bất kỳ dự án nào, kể cả merge commit và commit do agent `implementer` tạo.
 
 - **Khung "Làm đúng vs Làm hoàn hảo"**: CHỈ áp dụng khi user chủ động hỏi kiểu "làm đúng là gì làm hoàn hảo là gì" cho 1 task/feature cụ thể — không tự ý áp dụng cho mọi task khác khi không được hỏi.
   - **Định nghĩa**: Làm đúng = tính năng chạy được, đúng mục đích, đúng business, không sinh bug mới (thiếu thì mất tiền/sai nghiệp vụ). Làm hoàn hảo = optimize thuật toán, realtime, UI/UX mượt, tự động hoá 100% (có thì tốt hơn, thiếu vẫn chạy bình thường).
@@ -51,6 +52,8 @@
 ## Làm việc bằng worktree
 
 Áp dụng cho mọi request có sửa code trong repo, kể cả khi chỉ có một request: **mỗi request một branch, mỗi branch một worktree**, và mọi branch đều tách từ `origin/main`. Request không sửa code trong repo (ví dụ chỉnh wording trong Google Doc) thì không tạo branch hay worktree. Mọi thứ chạy trong **một session ở thư mục chính**: session này plan và nghiệm thu tất cả các request theo bước 1-7 ở trên, còn mỗi request giao cho implementer trong worktree của nó. Thư mục chính là nơi duy nhất có đủ môi trường (env, server, CMS), nên nó là **chỗ xem**, còn worktree là **chỗ sửa**.
+
+**Ngoại lệ: không tạo worktree cho branch `test/*` và `release/*`.** Đây là branch để gộp các branch đã làm xong, nên tạo và merge ngay ở thư mục chính, xong thì `git switch main` để trả thư mục về sạch.
 
 1. **Chuẩn bị thư mục chính**: thư mục phải sạch và đứng trên `main` mới nhất (`git fetch`, `git switch main`, `git pull --ff-only`). Repo chưa ignore `.claude/worktrees/` thì hỏi user để thêm vào `.gitignore`.
 2. **Tự tạo worktree theo tên chuẩn**: tự xác định loại của từng request từ nội dung của nó theo Conventional Commits (`feat` khi thêm hoặc đổi tính năng, `fix` khi sửa lỗi), rồi chốt tên branch trong plan theo dạng `<loại>/<slug>` (`feat/blog`, `fix/contact-form`). Branch luôn tách từ `origin/main`, và thư mục worktree đặt là đặt thư mục worktree là `.claude/worktrees/<tên repo>-<tên branch, "/" đổi thành "-">`. Ví dụ branch `feat/blog` ↔ thư mục `.claude/worktrees/my-app-feat-blog`:
