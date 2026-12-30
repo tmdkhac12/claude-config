@@ -1,0 +1,6 @@
+{
+  "name": "claude-workflow",
+  "displayName": "Claude Workflow",
+  "version": "1.0.0",
+  "description": "Quy chuẩn phản hồi, quy trình planner → implementer → acceptance-qa, subagent implementer và 21 skills được migrate và tùy chỉnh cho Antigravity."
+}

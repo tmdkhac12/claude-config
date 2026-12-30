@@ -1,9 +1,10 @@
 # claude-config
 
-Cấu hình Claude Code dùng chung cho mọi máy. Repo này nằm thẳng trong `~/.claude`, nên sửa ở đâu là sửa bản đang chạy ở đó.
+Cấu hình Claude Code và Antigravity dùng chung cho mọi máy. Repo này nằm thẳng trong `~/.claude`, nên sửa ở đâu là sửa bản đang chạy ở đó (riêng plugin Antigravity đồng bộ giữa `antigravity/claude-workflow/` và `~/.gemini/config/plugins/claude-workflow/`).
 
-- `CLAUDE.md`: quy chuẩn phản hồi và quy trình làm việc
+- `CLAUDE.md`: quy chuẩn phản hồi và quy trình làm việc (Claude Code)
 - `agents/`, `skills/`, `rules/`, `hooks/`, `settings.json`
+- `antigravity/claude-workflow/`: plugin Antigravity (rules, subagent `implementer` và skills đã thích ứng)
 
 `.gitignore` chặn tất cả rồi chỉ mở các mục trên. Thông tin đăng nhập, lịch sử chat và memory không được đưa lên.
 
@@ -21,6 +22,14 @@ git checkout -f -B main origin/main
 ```
 
 Lệnh cuối ghi đè các file trùng tên. `CLAUDE.md` và `settings.json` cũ được giữ ở file `.bak`.
+
+Để cài luôn plugin cho Antigravity trên máy mới:
+
+```bash
+mkdir -p ~/.gemini/config/plugins
+rm -rf ~/.gemini/config/plugins/claude-workflow
+cp -a ~/.claude/antigravity/claude-workflow ~/.gemini/config/plugins/claude-workflow
+```
 
 ## Cập nhật
 

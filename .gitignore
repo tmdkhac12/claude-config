@@ -9,6 +9,7 @@
 !/hooks/
 !/rules/
 !/skills/
+!/antigravity/
 
 # Skill do claude.ai tự đồng bộ theo tài khoản, và thùng rác
 /skills/synced/
@@ -19,6 +20,8 @@
 .env
 .env.*
 .credentials.json
+auth.json
+remote_auth.json
 *.pem
 *.key
 node_modules/
