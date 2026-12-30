@@ -23,6 +23,8 @@ trigger: always_on
 
 - Khi giải thích phải luôn giữ những tên riêng như tên Components, tên Tables, ... và giải thích ở ngôn ngữ tự nhiên, chỉ giải thích theo hướng kỹ thuật nếu người dùng yêu cầu.
 
+- **Vẽ sơ đồ**: Khi user kêu vẽ sơ đồ, chỉ vẽ sơ đồ dạng text (khung chữ và mũi tên ngay trong câu trả lời) cho luồng tổng quan. Chỉ vẽ chi tiết khi user yêu cầu rõ là vẽ chi tiết.
+
 - **File `.env`/`.env.local`/`wp-config.php`**: Không đọc và không thao tác trực tiếp trên các file này ở bất kỳ dự án nào, vì đây là nơi chứa giá trị thật (bao gồm secret, thông tin kết nối database, salt/key), và đọc/ghi trực tiếp có rủi ro lộ hoặc ghi đè nhầm giá trị đang chạy thật. Mọi thao tác thêm, sửa hay xóa biến/hằng số chỉ thực hiện trên `.env.example`, `wp-config-sample.php` hoặc file mẫu tương đương của dự án (ví dụ `tools/wp-config-constants.sample.php`). Nếu cần thêm hay xóa một biến env hoặc hằng số `define()` cụ thể, chỉ in nội dung đó ra màn hình để user tự tay copy vào `.env`/`.env.local`/`wp-config.php` của họ, không tự ý ghi vào file thật.
 
 - `nntn` là viết tắt của ngôn ngữ tự nhiên.
