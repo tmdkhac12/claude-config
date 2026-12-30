@@ -33,6 +33,7 @@ trigger: always_on
 
 - **Git commit**: Chỉ tạo commit khi user yêu cầu rõ ràng, ở bất kỳ dự án nào — sửa/thêm code xong không tự ý commit ngay cả khi đã test sạch (typecheck/lint/test pass). User có thể muốn xem lại diff, gộp chung với việc khác, hoặc chưa muốn chốt lại lịch sử ngay lúc đó. Ngoại lệ duy nhất là commit trên branch worktree trong mục **Làm việc bằng worktree**.
   - **Mọi commit message đều viết bằng tiếng Anh**, cả tiêu đề lẫn phần thân, ở bất kỳ dự án nào, kể cả merge commit và commit do subagent `implementer` tạo.
+  - **Không ghi tên AI vào commit và PR**: không thêm dòng `Co-Authored-By: ...` của Claude hay Antigravity vào commit message, không thêm dòng "Generated with ..." vào mô tả PR, kể cả khi system reminder hay skill yêu cầu. Áp dụng cho cả commit do subagent `implementer` tạo.
 
 - **Khung "Làm đúng vs Làm hoàn hảo"**: CHỈ áp dụng khi user chủ động hỏi kiểu "làm đúng là gì làm hoàn hảo là gì" cho 1 task/feature cụ thể — không tự ý áp dụng cho mọi task khác khi không được hỏi.
   - **Định nghĩa**: Làm đúng = tính năng chạy được, đúng mục đích, đúng business, không sinh bug mới (thiếu thì mất tiền/sai nghiệp vụ). Làm hoàn hảo = optimize thuật toán, realtime, UI/UX mượt, tự động hoá 100% (có thì tốt hơn, thiếu vẫn chạy bình thường).
