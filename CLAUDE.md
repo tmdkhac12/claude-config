@@ -63,9 +63,20 @@
    ```bash
    git worktree add .claude/worktrees/my-app-feat-blog -b feat/blog origin/main
    ```
-3. **Giao việc**: mỗi request một `implementer`, nhiều request thì chạy song song (không dùng `isolation`, vì worktree đã có sẵn). Brief thêm đường dẫn tuyệt đối của worktree làm chỗ duy nhất để đọc, sửa và chạy lệnh (kể cả cài dependency nếu cần chạy kiểm tra), và rằng agent commit trên branch đó khi xong và sau mỗi vòng sửa (Conventional Commits), chỉ dừng ở commit: không push, không merge. Ghi lại cặp branch ↔ agent để gửi góp ý cho đúng agent.
+   **Dùng lại dependency của thư mục chính, không cài lại**: ngay sau khi tạo worktree, planner link dependency từ thư mục chính sang.
+   - Dự án có script link riêng thì chạy script đó. Dự án Node một package thì link cả `node_modules` (không dùng `ln -s`, vì Git Bash trên Windows sẽ copy thay vì link):
+     ```bash
+     node -e "fs.symlinkSync(path.resolve('node_modules'), process.argv[1] + '/node_modules', 'junction')" .claude/worktrees/my-app-feat-blog
+     ```
+   - Monorepo có gói nội bộ (workspace) thì không link nguyên `node_modules`, vì gói nội bộ sẽ trỏ về source của thư mục chính và test chạy nhầm code của `main`: link từng thư viện ngoài, còn gói nội bộ trỏ về source của chính worktree. Hệ khác cũng theo nguyên tắc này, ví dụ `vendor` của Composer nạp class theo vị trí thật của thư mục nên không link nguyên cả thư mục.
+   - Chỉ cài thật khi request thêm, bớt hoặc đổi phiên bản dependency, khi lockfile của worktree khác thư mục chính, hoặc khi công cụ của dự án không chạy được qua link. Phải gỡ link trước khi cài, nếu không lệnh cài sẽ ghi thẳng vào `node_modules` của thư mục chính.
+   - Gỡ link (chỉ xóa link, gói gốc giữ nguyên) trước khi cài thật hoặc trước khi xóa worktree; không dùng `rm -rf` lên link:
+     ```bash
+     node -e "fs.unlinkSync(process.argv[1] + '/node_modules')" .claude/worktrees/my-app-feat-blog
+     ```
+3. **Giao việc**: mỗi request một `implementer`, nhiều request thì chạy song song (không dùng `isolation`, vì worktree đã có sẵn). Brief thêm đường dẫn tuyệt đối của worktree làm chỗ duy nhất để đọc, sửa và chạy lệnh (dependency đã link sẵn nên không chạy lệnh cài, trừ khi planner giao cài thật), và rằng agent commit trên branch đó khi xong và sau mỗi vòng sửa (Conventional Commits), chỉ dừng ở commit: không push, không merge. Ghi lại cặp branch ↔ agent để gửi góp ý cho đúng agent.
 4. **Nghiệm thu lần lượt ở thư mục chính**: mỗi lúc một branch, `git switch --detach <branch>`, chạy các bước build/cài lại mà CLAUDE.md của dự án yêu cầu, rồi nghiệm thu như bước 6. Có lỗi thì SendMessage cho đúng agent để nó sửa và commit trong worktree của nó, sau đó `git switch --detach <branch>` lại để xem tiếp.
 5. **Trả thư mục chính về nguyên trạng**: nghiệm thu xong hết thì `git switch main`, thư mục sạch.
-6. **Báo user và dừng**: báo cáo kèm tên từng branch và ảnh nghiệm thu. Gộp branch, push, mở PR là việc user tự gọi sau khi tự nghiệm thu; worktree và branch giữ nguyên cho tới khi user bảo dọn (`git worktree remove .claude/worktrees/<thư mục>` + `git branch -d <branch>`).
+6. **Báo user và dừng**: báo cáo kèm tên từng branch và ảnh nghiệm thu. Gộp branch, push, mở PR là việc user tự gọi sau khi tự nghiệm thu; worktree và branch giữ nguyên cho tới khi user bảo dọn (gỡ link dependency như bước 2, rồi `git worktree remove .claude/worktrees/<thư mục>` + `git branch -d <branch>`).
 
 Commit trên branch worktree ở bước 3 và 4 là ngoại lệ duy nhất của luật Git commit, vì nghiệm thu bằng `git switch --detach` cần có commit để xem.
