@@ -1,6 +1,7 @@
 ---
 name: sync-skills-github
-description: Đồng bộ cấu hình global (skills, rules, agents) với repo GitHub tmdkhac12/claude-config (pull mới, nếu local có thay đổi thì soát bí mật → duyệt → rebase & push), sau đó setup và đồng bộ hoàn chỉnh cho cả Claude Code (~/.claude) và Antigravity (~/.gemini/config/plugins/claude-workflow) để cả hai luôn giống nhau. Chỉ gọi thủ công qua /sync-skills-github.
+description: Đồng bộ cấu hình global (skills, rules, agents) với repo GitHub tmdkhac12/claude-config (pull mới, nếu local có thay đổi thì soát bí mật → duyệt → rebase & push), sau đó setup và đồng bộ hoàn chỉnh cho cả Claude Code (~/.claude) và Antigravity (~/.gemini/config/plugins/claude-workflow) để cả hai luôn giống nhau. Chỉ gọi thủ công qua /sync-skills-github; thêm `list` để chỉ xem thay đổi.
+argument-hint: "[list]"
 disable-model-invocation: true
 ---
 
@@ -12,7 +13,29 @@ Repo `~/.claude` (`origin`: `tmdkhac12/claude-config`) là nguồn chuẩn duy n
 
 Repo này **public**: mọi thứ được push thì ai cũng đọc được và vẫn nằm lại trong lịch sử Git dù sau đó có xoá.
 
-User gọi skill này là đã cho phép chạy trọn luồng **sync repo → setup cả Claude Code và Antigravity**, riêng bước commit & push chỉ chạy sau khi user duyệt ở bước 3.
+Chọn nhánh theo param:
+
+- **`list`** (hoặc `--list`) → chỉ làm mục **Chế độ `list`** rồi dừng.
+- **Không có param** → chạy bước 1 đến bước 5.
+- **Param khác** → báo user là skill chỉ có param `list` rồi dừng.
+
+User gọi skill này không kèm param là đã cho phép chạy trọn luồng **sync repo → setup cả Claude Code và Antigravity**, riêng bước commit & push chỉ chạy sau khi user duyệt ở bước 3.
+
+## Chế độ `list`
+
+Chế độ **chỉ đọc**: mọi file, stage và commit giữ nguyên như trước khi gọi. `git fetch` được phép vì nó chỉ cập nhật thông tin về GitHub.
+
+```bash
+cd ~/.claude && git fetch origin
+echo "## GitHub có, máy này chưa có"; git log --oneline HEAD..origin/main; git diff --stat HEAD...origin/main
+echo "## Máy này có, GitHub chưa có"; git log --oneline origin/main..HEAD; git diff --stat origin/main...HEAD; git status --porcelain -uall
+echo "## Antigravity đang chạy khác repo"; diff -rq antigravity/claude-workflow ~/.gemini/config/plugins/claude-workflow
+echo "## Skill chỉ có ở một công cụ"; diff <(ls skills | grep -vE '^(synced|THIRD-PARTY-LICENSES.md)/?$') <(ls antigravity/claude-workflow/skills)
+```
+
+Đọc nội dung thay đổi của từng file được liệt kê (`git diff HEAD...origin/main`, `git diff origin/main...HEAD`, `git diff HEAD`, `diff` giữa hai bản Antigravity; file untracked thì đọc thẳng file), rồi báo user theo 4 nhóm trên. Mỗi file ghi thêm/sửa/xoá và một câu nói đổi gì; nhóm trống thì ghi "không có". `fetch` lỗi thì nói rõ phần so với GitHub là theo lần fetch trước.
+
+Xong khi mọi file trong kết quả lệnh đều có mặt trong báo cáo. Kết bằng một câu nhắc gọi `/sync-skills-github` không kèm param để đồng bộ thật.
 
 ## 1. Kiểm tra & Kéo bản mới từ repo
 

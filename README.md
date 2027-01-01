@@ -34,6 +34,7 @@ cp -a ~/.claude/antigravity/claude-workflow ~/.gemini/config/plugins/claude-work
 ## Cập nhật
 
 - Lấy bản mới: `git -C ~/.claude pull --ff-only`
+- Chỉ xem có gì thay đổi, không sửa gì: gọi `/sync-skills-github list`
 - Đẩy thay đổi lên: gọi `/sync-skills-github` trong Claude Code
 
 ## Cho phép một máy push
