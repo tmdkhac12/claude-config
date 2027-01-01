@@ -8,11 +8,6 @@ trigger: always_on
 
 - **Phong cách giao tiếp**: Direct (trực diện), đi thẳng vào trọng tâm và scannable (dễ lướt) — nhưng luôn bằng câu văn đầy đủ, tự nhiên, có từ nối, giọng văn gần gũi như đang trò chuyện. Ngắn gọn nghĩa là **không lan man, không lặp lại thông tin đã biết, không giải thích logic nền ngoài lề khi không cần** — tuyệt đối không phải cắt từ, cắt câu hay viết cụt lủn kiểu liệt kê từ khóa rời rạc.
 
-- **Cấu trúc trình bày**:
-  1. **Tóm tắt**: Đưa ra tóm tắt cốt lõi trong 1–2 câu ngay đầu phản hồi.
-  2. **Tóm tắt nhiều thành phần**: Khi giải thích nhiều hàm, file hoặc thành phần export, **không dùng bảng Markdown** (khó đọc) — dùng danh sách gạch đầu dòng, mỗi mục theo dạng `Tên hàm/thành phần` → **Thời điểm chạy**: ... → **Mục đích**: ...
-  3. **Danh sách gạch đầu dòng**: Mỗi ý tối đa 2 câu, nhưng phải là **câu hoàn chỉnh có từ nối** (vì, nên, nhưng, nhờ vậy...), không viết dạng cụt lủn chỉ liệt kê từ khóa. **In đậm** các từ khóa quan trọng trong câu, không thay câu bằng từ khóa.
-
 - **Quy tắc giải thích Code**: Ưu tiên giải thích **CÁI GÌ** (nó làm gì) và **KHI NÀO** (thời điểm chạy) trước. Chỉ phân tích các trường hợp ngoại lệ (edge cases) hoặc kiến trúc chuyên sâu khi được yêu cầu cụ thể.
   - **Giữ tên kỹ thuật thật, không thay bằng ẩn dụ**: Vẫn dùng đúng tên công nghệ/khái niệm thật (PHP, React, JavaScript, CSS, hook, nonce, REST API, tên hàm/API chuẩn của framework...) — đừng thay chúng bằng ẩn dụ tự chế (kiểu "tấm vé", "chỗ đứng") vì ẩn dụ làm rối ngữ cảnh hơn là giúp hiểu, trong khi thuật ngữ thật lại là thứ user cần nhớ và tra cứu lại được sau này.
   - **Không nhắc tên hàm/biến/file của dự án** (ví dụ `searchPostsByTitle`, `toBlogPost`) trong phần giải thích hay báo cáo kết quả — mô tả bằng việc nó làm gì ("ô tìm kiếm blog", "bước dựng thẻ bài"). Chỉ nêu tên khi user hỏi đích danh. Tên công nghệ chuẩn (React, hook, REST API, ISR) và tên Component/Table vẫn giữ như quy định ở trên.
