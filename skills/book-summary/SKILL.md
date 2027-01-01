@@ -107,19 +107,28 @@ Kết bằng 1 câu mời user chọn chương để đào sâu.
    ## 1.1 <mục cha>
 
    ### 1.1.1 <mục nhỏ nhất> (trang PDF x-y)
-   - **Keyword**: `<từ khoá>` (giữ cả từ gốc nếu sách dịch hoặc viết bằng tiếng nước ngoài) là <giải thích bằng lời thường>.
-   - **Ví dụ trong sách**: <ai, gặp chuyện gì, làm gì, kết quả ra sao, chứng minh ý nào>.
-   - **Ví dụ thực tế**:
-     - <đúng 3 tình huống đời thật của người đọc, mỗi cái cho thấy ý của mục này đang diễn ra>
-   - **Điều rút ra**:
-     - **<Bài học nói gọn trong 1 câu.>** <Vì sao đúng, hoặc nó thay đổi cách nhìn của người đọc ra sao, nối lại với ví dụ ở trên>.
-     - <3-4 bài học như vậy>
-   - **Áp dụng khi nào và như thế nào**:
-     - **Khi <tình huống 1, có dấu hiệu nhận ra>**:
-       1. <bước làm, kèm câu nói mẫu dùng được ngay>
-       2. <bước kế tiếp, gồm cả cách xử lý nếu đối phương phản ứng khác>
-     - **Khi <tình huống 2>**: <...>
-     - **Cần tránh**: <lỗi dễ mắc khi áp dụng, và hậu quả>
+
+   **Keyword**
+
+   `<từ khoá>` (giữ cả từ gốc nếu sách dịch hoặc viết bằng tiếng nước ngoài) là <giải thích bằng lời thường>.
+
+   **Ví dụ trong sách**
+
+   <ai, gặp chuyện gì, làm gì, kết quả ra sao, chứng minh ý nào>
+
+   **Ví dụ thực tế**
+
+   - **<Bối cảnh>**: <đúng 3 tình huống đời thật của người đọc, mỗi cái cho thấy ý của mục này đang diễn ra>
+
+   **Điều rút ra**
+
+   <3-4 bài học, mỗi bài 1 đoạn văn: nói bài học, giải thích vì sao đúng và nó đổi cách nhìn của người đọc ra sao, nối lại với ví dụ ở trên>
+
+   **Áp dụng khi nào và như thế nào**
+
+   *Khi <tình huống, có dấu hiệu nhận ra>*, <cách làm, kèm câu nói mẫu dùng được ngay và cách xử lý nếu đối phương phản ứng khác>
+
+   **Cần tránh**: <lỗi dễ mắc khi áp dụng, và hậu quả>
 
    ### 1.1.2 <mục kế tiếp> (trang PDF x-y)
    ...
@@ -131,9 +140,10 @@ Kết bằng 1 câu mời user chọn chương để đào sâu.
    - Đủ 5 nhãn ở mọi mục, đúng thứ tự trên.
    - **Ví dụ trong sách** chỉ chứa nội dung của sách, kể bằng lời của mình đủ để người chưa đọc vẫn hiểu. Ưu tiên ví dụ hợp người đọc, kể cả lấy từ phần bài tập của chương (ghi rõ là bài tập). Sách không có ví dụ cho mục đó thì ghi đúng như vậy.
    - **Ví dụ thực tế** là do mình đặt ra, lấy từ đời sống của người đọc (gia đình, bạn bè, công việc, mua bán...), 3 ví dụ trong một mục thuộc 3 bối cảnh khác nhau. Đầu bài ghi 1 câu cho user biết phần này và **Áp dụng** là mình thêm, còn **Điều rút ra** là ý của sách được mình diễn giải cho mục đích của họ.
-   - **Điều rút ra** và **Áp dụng** là phần user đọc kỹ nhất, nên viết chi tiết: 3-4 bài học, và 2-4 tình huống phủ cả lúc user chủ động lẫn lúc user là người đối diện. Mỗi gạch đầu dòng tối đa 2 câu.
+   - **Điều rút ra** và **Áp dụng** là phần user đọc kỹ nhất, nên viết chi tiết: 3-4 bài học, và 2-4 tình huống phủ cả lúc user chủ động lẫn lúc user là người đối diện. Hai phần này viết thành đoạn văn liền mạch, giọng trò chuyện; chỉ đánh số khi các bước phải làm theo thứ tự.
+   - Dùng bảng khi cần so sánh từ 3 thứ trở lên theo cùng tiêu chí.
    - Tên người, con số, kết quả nghiên cứu phải đúng với text của chương.
 
-Xong 1 đợt khi: 5 mục của đợt (hoặc phần còn lại) đều đúng thứ tự, đủ 5 nhãn, đủ 3 ví dụ thực tế, đủ 3-4 điều rút ra, phần áp dụng có các bước và mục **Cần tránh**, và đã lưu vào `chapters/<NN>.md`. Xong chương khi mọi mục trong danh sách đầu chương đều có khối của nó, và mọi câu chuyện đáng kể hợp với người đọc đều đã được kể.
+Xong 1 đợt khi: 5 mục của đợt (hoặc phần còn lại) đều đúng thứ tự, đủ 5 nhãn, đủ 3 ví dụ thực tế, đủ 3-4 điều rút ra, phần áp dụng có câu nói mẫu và mục **Cần tránh**, và đã lưu vào `chapters/<NN>.md`. Xong chương khi mọi mục trong danh sách đầu chương đều có khối của nó, và mọi câu chuyện đáng kể hợp với người đọc đều đã được kể.
 
 User gọi lại chương đã có file thì gửi từ file đó, vẫn theo đợt 5 mục, trừ khi user muốn đọc lại, hỏi sâu hơn, hoặc đổi cách viết.
