@@ -39,7 +39,7 @@ Mỗi chương do **đúng 1 agent** đọc trọn, các agent chạy song song.
 1. Trích chữ:
 
    ```bash
-   python ~/.gemini/config/plugins/claude-workflow/skills/book-summary/scripts/prepare.py "<đường dẫn pdf>" --name "<Tên sách>"
+   "$(command -v python || command -v python3)" ~/.gemini/config/plugins/claude-workflow/skills/book-summary/scripts/prepare.py "<đường dẫn pdf>" --name "<Tên sách>"
    ```
 
    Script báo thư mục sách, bookmark của PDF và các trang gần như không có chữ.
@@ -60,7 +60,7 @@ Mỗi chương do **đúng 1 agent** đọc trọn, các agent chạy song song.
 3. Cắt chữ theo bản đồ:
 
    ```bash
-   python ~/.gemini/config/plugins/claude-workflow/skills/book-summary/scripts/prepare.py "<thư mục sách>" --chapters "00:5-11,01:12-34"
+   "$(command -v python || command -v python3)" ~/.gemini/config/plugins/claude-workflow/skills/book-summary/scripts/prepare.py "<thư mục sách>" --chapters "00:5-11,01:12-34"
    ```
 
    Script báo các trang không thuộc chương nào. Chỉ được sót bìa, trang bản quyền, mục lục, tài liệu tham khảo, chỉ mục; sót trang có nội dung thì sửa bản đồ rồi cắt lại.
